@@ -1,0 +1,14 @@
+# keymask 运行状态：里面是明文密钥，绝对不要提交
+.keymask/
+vault.json
+salt.bin
+*.tmp
+
+# 自己的规则和密钥列表
+rules.txt
+secrets.txt
+.env
+
+__pycache__/
+*.pyc
+.venv/

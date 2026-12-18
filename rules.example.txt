@@ -1,0 +1,17 @@
+# keymask 自定义规则（Python re 语法），改完保存即生效，不用重启
+#
+#   正则        命中就登记；有捕获组时只登记第 1 组
+#   !正则       忽略：候选值被它 search 到就不登记（对内置规则也生效）
+#   # 注释
+
+# 纯 hex 密钥：只在前面跟着 key/token/secret/password/auth 这类名字时才算，git sha 不受影响
+(?i)(?:key|token|secret|passw(?:or)?d|auth)\w*["']?\s*[:=]\s*["']?([0-9a-fA-F]{32,})
+
+# 任意 XXX_KEY= / XXX_TOKEN= 后面的值，不管熵高不高
+(?i)\b[A-Z0-9_]*(?:API_KEY|TOKEN|SECRET)\s*=\s*["']?([^\s"']{8,})
+
+# 自家服务的密钥格式（示例）
+# mysvc_[A-Za-z0-9]{24}
+
+# 忽略：测试用的假 key、示例值
+!(?i)example|dummy|placeholder|your[_-]?key
